@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #f8f9fa;
+}
+.card {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 10px;
+}
+.card-header {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* Default: Mobile & Tablet responsiveness */
+
+@media (max-width: 767px) {
+  .row.g-3 > [class*="col-"] {
+    margin-bottom: 10px; /* Gap between stacked inputs on mobile */
+  }
+}
+
+/* Large screens: center vertically & horizontally */
+@media (min-width: 992px) {
+  body {
+    min-height: 100vh; /* Full screen height */
+    display: grid;
+    place-items: center; /* Center content */
+  }
+
+  .container {
+    margin-bottom: 100px;
+    max-width: 700px; /* limit card width */
+  }
+}
