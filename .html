@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Email Response Tool</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+  <div class="bg-white shadow-xl rounded-xl p-6 w-full max-w-lg">
+    <h2 class="text-xl font-semibold mb-4 text-gray-800">
+      HR Email Response Tool
+    </h2>
+
+    <div class="space-y-3">
+      <input
+        id="name"
+        placeholder="Candidate Name"
+        class="w-full border p-2 rounded"
+      />
+
+      <input
+        id="email"
+        placeholder="Candidate Email"
+        class="w-full border p-2 rounded"
+      />
+
+      <input
+        id="position"
+        placeholder="Position Applied"
+        class="w-full border p-2 rounded"
+      />
+
+      <div class="flex space-x-4">
+        <label>
+          <input type="radio" name="status" value="selected" /> Selected
+        </label>
+        <label>
+          <input type="radio" name="status" value="rejected" /> Rejected
+        </label>
+      </div>
+
+      <div class="flex space-x-3">
+        <button
+          onclick="generatePreview()"
+          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+          Preview
+        </button>
+
+        <button
+          onclick="sendEmail()"
+          class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+        >
+          Send Email
+        </button>
+      </div>
+    </div>
+
+    <div id="previewBox" class="hidden mt-4 bg-gray-50 border p-3 rounded whitespace-pre-line">
+      <h3 class="font-medium mb-2">Email Preview:</h3>
+      <p id="preview"></p>
+    </div>
+
+    <div id="messageBox" class="hidden mt-4 p-2 text-center rounded"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
