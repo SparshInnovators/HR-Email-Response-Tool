@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Email Response Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HR Email Response Tool</h1>
+            <p>Send professional email responses to job candidates</p>
+        </header>
+
+        <main>
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2>Candidate Information</h2>
+                <form id="candidateForm">
+                    <!-- Status Selection -->
+                    <div class="form-group">
+                        <label>Status <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="status" value="selected" required>
+                                <span>Selected</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="status" value="rejected" required>
+                                <span>Rejected</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Candidate Name -->
+                    <div class="form-group">
+                        <label for="candidateName">Candidate Name <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="candidateName" 
+                            name="candidateName" 
+                            required
+                            placeholder="Enter candidate's full name"
+                        >
+                    </div>
+
+                    <!-- Candidate Email -->
+                    <div class="form-group">
+                        <label for="candidateEmail">Candidate Email <span class="required">*</span></label>
+                        <input 
+                            type="email" 
+                            id="candidateEmail" 
+                            name="candidateEmail" 
+                            required
+                            placeholder="candidate@example.com"
+                        >
+                    </div>
+
+                    <!-- Position -->
+                    <div class="form-group">
+                        <label for="position">Position Applied <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="position" 
+                            name="position" 
+                            required
+                            placeholder="e.g., Software Engineer, Marketing Manager"
+                        >
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button type="button" id="previewBtn" class="btn btn-secondary">Preview Email</button>
+                        <button type="submit" id="sendBtn" class="btn btn-primary">Send Email</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <h2>Email Preview</h2>
+                <div class="preview-box">
+                    <div class="preview-header">
+                        <strong>To:</strong> <span id="previewTo"></span>
+                    </div>
+                    <div class="preview-header">
+                        <strong>Subject:</strong> <span id="previewSubject"></span>
+                    </div>
+                    <div class="preview-body" id="previewBody"></div>
+                </div>
+                <button type="button" id="closePreviewBtn" class="btn btn-secondary">Close Preview</button>
+            </section>
+
+            <!-- Messages -->
+            <div id="messageContainer"></div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 HR Email Response Tool</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
