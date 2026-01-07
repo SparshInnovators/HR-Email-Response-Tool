@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR Email Response Tool</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+  <div class="min-h-screen bg-gray-100 flex items-center justify-center py-10">
+    <div class="w-full max-w-md bg-white rounded-xl shadow-md p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-800">HR Candidate Email Response</h2>
+
+      <form id="emailForm" class="space-y-3">
+        <input class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" id="name" placeholder="Candidate Name" required aria-label="Candidate name" />
+        <input class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400" type="email" id="email" placeholder="Candidate Email" required aria-label="Candidate email" />
+        <input class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" id="position" placeholder="Position Applied" required aria-label="Position applied" />
+
+        <div class="flex items-center gap-4" role="radiogroup" aria-label="Application status">
+          <label class="inline-flex items-center gap-2">
+            <input class="form-radio" type="radio" name="status" value="Selected" required checked />
+            <span class="text-sm">Selected</span>
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <input class="form-radio" type="radio" name="status" value="Rejected" />
+            <span class="text-sm">Rejected</span>
+          </label>
+        </div>
+
+        <textarea id="preview" readonly aria-label="Email preview" class="w-full h-36 p-3 border rounded bg-gray-50 text-sm"></textarea>
+
+        <div class="flex items-center gap-3">
+          <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Send Email</button>
+          <button type="button" id="copyPreview" class="px-3 py-2 border rounded text-sm">Copy</button>
+        </div>
+
+        <p id="message" aria-live="polite" class="text-sm mt-1"></p>
+      </form>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
