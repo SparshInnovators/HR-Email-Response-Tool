@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Mail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+
+    <h2 class="text-xl font-semibold text-gray-800 mb-6 text-center">
+      Send Interview Mail
+    </h2>
+
+    <form method="post" action="/mail" class="space-y-4">
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter Candidate Name"
+        required
+        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+
+      <input
+        type="text"
+        name="post"
+        placeholder="Enter Job Post"
+        required
+        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Candidate Email"
+        required
+        class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+
+      <div class="flex gap-4 text-sm text-gray-700">
+        <label class="flex items-center gap-2">
+          <input type="radio" name="status" value="selected" required>
+          Selected
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="status" value="rejected">
+          Rejected
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+      >
+        Send Mail
+      </button>
+
+    </form>
+
+  </div>
+
+ <script>
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get('success') === '1') {
+    alert(' Mail sent successfully!');
+  }
+
+  if (params.get('error') === 'missing') {
+    alert(' Please fill all required fields.');
+  }
+
+  if (params.get('error') === 'sendfail') {
+    alert(' Failed to send email. Please try again.');
+  }
+
+
+  if (params.toString()) {
+    window.history.replaceState({}, document.title, "/");
+  }
+</script>
+
+
+</body>
+</html>
