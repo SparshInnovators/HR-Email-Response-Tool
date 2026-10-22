@@ -1,4 +1,5 @@
-     const form = document.getElementById("candidateForm");
+
+const form = document.getElementById("candidateForm");
 const previewButton = document.getElementById("previewButton");
 const sendButton = document.getElementById("sendButton");
 
@@ -13,10 +14,21 @@ let sending = false;
 
 function getFormData() {
   return {
-    candidateName: document.getElementById("candidateName").value.trim(),
-    candidateEmail: document.getElementById("candidateEmail").value.trim(),
-    position: document.getElementById("position").value.trim(),
-    status: form.querySelector('input[name="status"]:checked').value
+    candidateName: document
+      .getElementById("candidateName")
+      .value.trim(),
+
+    candidateEmail: document
+      .getElementById("candidateEmail")
+      .value.trim(),
+
+    position: document
+      .getElementById("position")
+      .value.trim(),
+
+    status: form.querySelector(
+      'input[name="status"]:checked'
+    ).value
   };
 }
 
@@ -24,6 +36,7 @@ function createPreview(data) {
   if (data.status === "Selected") {
     return {
       subject: `Selection Update - ${data.position}`,
+
       body: `Dear ${data.candidateName},
 
 We are pleased to inform you that you have been selected for the position of ${data.position}.
@@ -37,6 +50,7 @@ HR Team`
 
   return {
     subject: `Application Update - ${data.position}`,
+
     body: `Dear ${data.candidateName},
 
 Thank you for applying for the position of ${data.position}.
@@ -64,33 +78,78 @@ function invalidatePreview() {
 
   previewedPayload = null;
   sendButton.disabled = true;
-
   hideMessage();
 }
 
-form.addEventListener("input", invalidatePreview);
-form.addEventListener("change", invalidatePreview);
+function renderPreview() {
+  if (sending) return;
 
-previewButton.addEventListener("click", () => {
-  if (!form.reportValidity()) return;
+  const selectedStatus = form.querySelector(
+    'input[name="status"]:checked'
+  ).value;
+
+  // Update the badge immediately when status changes.
+  statusBadge.textContent = selectedStatus.toUpperCase();
+
+  statusBadge.classList.toggle(
+    "rejected",
+    selectedStatus === "Rejected"
+  );
+
+  // Do not generate a sendable preview until all fields are valid.
+  if (!form.checkValidity()) {
+    invalidatePreview();
+
+    showMessage(
+      "Please fill in the candidate name, valid email, and position.",
+      "info"
+    );
+
+    return;
+  }
 
   const data = getFormData();
   const email = createPreview(data);
 
-  // textContent avoids interpreting candidate input as HTML.
   previewTo.textContent = data.candidateEmail;
   previewSubject.textContent = email.subject;
   previewBody.textContent = email.body;
 
-  statusBadge.textContent = data.status.toUpperCase();
-  statusBadge.classList.toggle("rejected", data.status === "Rejected");
-
   previewedPayload = JSON.stringify(data);
   sendButton.disabled = false;
 
-  showMessage("Preview ready. Check all details before sending.", "info");
+  showMessage(
+    "Preview ready. Check all details before sending.",
+    "info"
+  );
+}
+
+// Editing candidate details makes the old preview invalid.
+form.addEventListener("input", (event) => {
+  if (event.target.matches('input[name="status"]')) {
+    return;
+  }
+
+  invalidatePreview();
 });
 
+// Selecting Selected or Rejected refreshes the preview automatically.
+form.addEventListener("change", (event) => {
+  if (event.target.matches('input[name="status"]')) {
+    renderPreview();
+  } else {
+    invalidatePreview();
+  }
+});
+
+// The Preview Email button continues to work.
+previewButton.addEventListener("click", () => {
+  if (!form.reportValidity()) return;
+
+  renderPreview();
+});
+
+// Send the email through the existing Express backend.
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -98,10 +157,18 @@ form.addEventListener("submit", async (event) => {
 
   const data = getFormData();
 
-  if (!previewedPayload ||
-      JSON.stringify(data) !== previewedPayload) {
+  // Require a fresh preview matching the current form values.
+  if (
+    !previewedPayload ||
+    JSON.stringify(data) !== previewedPayload
+  ) {
     sendButton.disabled = true;
-    showMessage("Please generate a fresh preview before sending.", "error");
+
+    showMessage(
+      "Please generate a fresh preview before sending.",
+      "error"
+    );
+
     return;
   }
 
@@ -109,36 +176,45 @@ form.addEventListener("submit", async (event) => {
   sendButton.disabled = true;
   previewButton.disabled = true;
   sendButton.textContent = "Sending email...";
+
   hideMessage();
 
   try {
     const response = await fetch("/api/send-email", {
       method: "POST",
+
       headers: {
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify(data)
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || "Email could not be sent.");
+      throw new Error(
+        result.message || "Email could not be sent."
+      );
     }
 
     showMessage(result.message, "success");
 
-    // Require a new preview before sending another email.
+    // Require a fresh preview before sending another email.
     previewedPayload = null;
+
   } catch (error) {
     showMessage(
-      error.message || "Unable to contact the server. Please try again.",
+      error.message ||
+        "Unable to contact the server. Please try again.",
       "error"
-    );
+    );                                                      
+
   } finally {
     sending = false;
+
     previewButton.disabled = false;
     sendButton.textContent = "Send Email";
     sendButton.disabled = !previewedPayload;
   }
-});                                                                               
+});
