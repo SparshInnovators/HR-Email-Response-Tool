@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prepare and send HR candidate email responses.">
+  <title>HR Email Response Tool</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container brand">
+      <div class="brand-icon" aria-hidden="true">HR</div>
+      <div>
+        <h1>HR Email Response Tool</h1>
+        <p>Candidate communication workspace</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <p class="eyebrow">CANDIDATE MANAGEMENT</p>
+        <h2>Prepare an email</h2>
+        <p>Enter candidate details and choose the response.</p>
+      </div>
+
+      <form id="candidateForm">
+        <fieldset class="status-field">
+          <legend>Candidate Status</legend>
+
+          <label class="status-option selected-option">
+            <input type="radio" name="status" value="Selected" checked>
+            <span>
+              <strong>Selected</strong>
+              <small>Send a selection email</small>
+            </span>
+          </label>
+
+          <label class="status-option rejected-option">
+            <input type="radio" name="status" value="Rejected">
+            <span>
+              <strong>Rejected</strong>
+              <small>Send a rejection email</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="candidateName">Candidate Name</label>
+          <input
+            id="candidateName"
+            name="candidateName"
+            type="text"
+            placeholder="e.g. Aman Kumar"
+            maxlength="100"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="candidateEmail">Candidate Email</label>
+          <input
+            id="candidateEmail"
+            name="candidateEmail"
+            type="email"
+            placeholder="candidate@example.com"
+            maxlength="254"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="position">Position Applied</label>
+          <input
+            id="position"
+            name="position"
+            type="text"
+            placeholder="e.g. Backend Developer"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <button type="button" id="previewButton" class="button secondary">
+          Preview Email
+        </button>
+
+        <p class="helper">
+          Review the generated email before sending it.
+        </p>
+      </form>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <div>
+          <p class="eyebrow">EMAIL COMPOSER</p>
+          <h2>Email Preview</h2>
+        </div>
+        <span id="statusBadge" class="badge">SELECTED</span>
+      </div>
+
+      <div class="email-meta">
+        <span>To</span>
+        <p id="previewTo">Candidate email will appear here</p>
+      </div>
+
+      <div class="email-meta">
+        <span>Subject</span>
+        <p id="previewSubject">Your application update</p>
+      </div>
+
+      <div class="email-body">
+        <pre id="previewBody">Your email preview will appear here after you fill in the form and click Preview Email.</pre>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <button
+        type="submit"
+        form="candidateForm"
+        id="sendButton"
+        class="button primary"
+        disabled
+      >
+        Send Email
+      </button>
+
+      <p class="helper">
+        Emails are sent from the SMTP account configured on the server.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      HR Email Response Tool · Candidate communication made simpler
+    </div>
+  </footer>
+</body>
+</html>
