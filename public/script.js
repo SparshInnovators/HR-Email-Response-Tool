@@ -32,14 +32,18 @@ function getFormData() {
   };
 }
 
+
 function createPreview(data) {
+  const candidateName = data.candidateName;
+  const position = data.position;
+
   if (data.status === "Selected") {
     return {
-      subject: `Selection Update - ${data.position}`,
+      subject: `Selection Update - ${position}`,
 
-      body: `Dear ${data.candidateName},
+      body: `Dear ${candidateName},
 
-We are pleased to inform you that you have been selected for the position of ${data.position}.
+We are pleased to inform you that you have been selected for the position of ${position}.
 
 Please reply to this email to confirm your acceptance.
 
@@ -49,11 +53,11 @@ HR Team`
   }
 
   return {
-    subject: `Application Update - ${data.position}`,
+    subject: `Application Update - ${position}`,
 
-    body: `Dear ${data.candidateName},
+    body: `Dear ${candidateName},
 
-Thank you for applying for the position of ${data.position}.
+Thank you for applying for the position of ${position}.
 
 We regret to inform you that we have decided to move forward with other candidates.
 
@@ -61,6 +65,7 @@ Best regards,
 HR Team`
   };
 }
+
 
 function showMessage(text, type) {
   message.textContent = text;
